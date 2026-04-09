@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>书架详情 - 翘嘴书廊</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-page="shelf">
+    <div class="page-shell">
+      <header class="detail-hero">
+        <nav class="topbar detail-topbar">
+          <div class="brand">
+            <span class="brand-mark">Q</span>
+            <div>
+              <p>翘嘴书廊</p>
+              <span>板块详情页</span>
+            </div>
+          </div>
+          <div class="top-links">
+            <a href="./index.html">返回首页</a>
+          </div>
+        </nav>
+
+        <section class="detail-intro">
+          <div>
+            <p class="eyebrow">SHELF DETAIL</p>
+            <h1 id="detail-title">图书板块</h1>
+            <p class="detail-lead" id="detail-description">
+              翘嘴正在为你整理这个图书板块的内容。
+            </p>
+          </div>
+          <aside class="detail-side">
+            <p class="detail-note">翘嘴建议</p>
+            <strong id="detail-tip">先从最容易进入的一本开始，再决定要不要继续深读。</strong>
+          </aside>
+        </section>
+      </header>
+
+      <main class="detail-main">
+        <section class="detail-grid">
+          <article class="detail-card">
+            <p class="eyebrow">WHO IT FITS</p>
+            <h2>适合谁来逛</h2>
+            <p id="detail-audience"></p>
+          </article>
+          <article class="detail-card">
+            <p class="eyebrow">READING ATMOSPHERE</p>
+            <h2>阅读氛围</h2>
+            <p id="detail-vibe"></p>
+          </article>
+          <article class="detail-card">
+            <p class="eyebrow">ENTRY PATH</p>
+            <h2>推荐打开方式</h2>
+            <p id="detail-entry"></p>
+          </article>
+        </section>
+
+        <section class="detail-books">
+          <div class="section-heading compact">
+            <p class="eyebrow">CURATED LIST</p>
+            <h2>翘嘴给你的这架书</h2>
+            <p>这些书会按“好进入、够上头、值得回味”的顺序排开，每一本都可以继续点进单书页。</p>
+          </div>
+          <div class="book-grid" id="detail-books"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

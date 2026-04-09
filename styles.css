@@ -1,0 +1,1095 @@
+:root {
+  --bg: #f6efe4;
+  --paper: rgba(255, 251, 245, 0.84);
+  --paper-strong: rgba(255, 250, 243, 0.92);
+  --ink: #1f1d1a;
+  --muted: #6f655a;
+  --line: rgba(66, 44, 28, 0.12);
+  --brand: #9a3412;
+  --brand-soft: #f5c48a;
+  --olive: #616f39;
+  --navy: #27445d;
+  --rose: #b15f65;
+  --gold: #d2a447;
+  --shadow: 0 24px 60px rgba(69, 45, 20, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(210, 164, 71, 0.24), transparent 26%),
+    radial-gradient(circle at right 20%, rgba(97, 111, 57, 0.14), transparent 22%),
+    linear-gradient(180deg, #f8f2e8 0%, #efe3d1 100%);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.35), transparent 80%);
+}
+
+a {
+  color: inherit;
+}
+
+.page-shell {
+  width: min(1200px, calc(100% - 32px));
+  margin: 20px auto 40px;
+}
+
+.hero,
+.detail-hero,
+.featured-strip,
+.shelf-card,
+.recommendation-panel,
+.search-panel,
+.detail-card,
+.detail-books {
+  backdrop-filter: blur(16px);
+}
+
+.hero,
+.detail-hero {
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 32px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--brand), #7c2d12);
+  color: #fff8ec;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.brand p,
+.brand span,
+.eyebrow,
+.guide-label,
+.shelf-type,
+.detail-note {
+  margin: 0;
+}
+
+.brand p {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.brand span,
+.top-links a,
+.lead,
+.featured-strip p,
+.section-heading p,
+.guide-copy p,
+.match-card p,
+.search-box span,
+.search-meta strong,
+.detail-lead,
+.detail-card p {
+  color: var(--muted);
+}
+
+.top-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.top-links a {
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr;
+  gap: 28px;
+  margin-top: 34px;
+  align-items: stretch;
+}
+
+.eyebrow,
+.guide-label,
+.shelf-type,
+.detail-note {
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+.hero-copy h1,
+.section-heading h2,
+.panel-copy h2,
+.guide-copy h2,
+.detail-intro h1,
+.detail-card h2 {
+  font-family: "Iowan Old Style", "Songti SC", "STSong", serif;
+  margin: 10px 0 14px;
+  line-height: 1.08;
+}
+
+.hero-copy h1 {
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  max-width: 10ch;
+}
+
+.lead {
+  max-width: 58ch;
+  line-height: 1.75;
+  font-size: 1.05rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: var(--ink);
+  color: #fffaf3;
+}
+
+.btn.secondary,
+.btn.ghost {
+  color: var(--ink);
+  border-color: rgba(31, 29, 26, 0.16);
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.btn.ghost {
+  min-height: 44px;
+}
+
+.inline-btn {
+  margin-top: 14px;
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 30px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-stats li {
+  padding: 16px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.54);
+  border: 1px solid rgba(31, 29, 26, 0.08);
+}
+
+.hero-stats strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 1.7rem;
+}
+
+.guide-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 20px;
+  padding: 24px;
+  border-radius: 30px;
+  background:
+    linear-gradient(155deg, rgba(39, 68, 93, 0.92), rgba(31, 29, 26, 0.96)),
+    #223547;
+  color: #fff8ee;
+  overflow: hidden;
+}
+
+.guide-card::after {
+  content: "";
+  position: absolute;
+  inset: auto -50px -70px auto;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(245, 196, 138, 0.26), transparent 70%);
+}
+
+.guide-portrait {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 320px;
+}
+
+.halo {
+  position: absolute;
+  width: 160px;
+  height: 220px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(245, 196, 138, 0.42), transparent 66%);
+}
+
+.guide-avatar {
+  position: relative;
+  width: 180px;
+  height: 280px;
+}
+
+.avatar-backdrop,
+.avatar-hair,
+.avatar-face,
+.avatar-neck,
+.avatar-shirt,
+.avatar-jacket,
+.avatar-book,
+.eye,
+.mouth {
+  position: absolute;
+}
+
+.avatar-backdrop {
+  inset: 22px 18px 14px;
+  border-radius: 36px;
+  background: linear-gradient(180deg, rgba(255, 248, 238, 0.18), rgba(255, 248, 238, 0.06));
+  border: 1px solid rgba(255, 248, 238, 0.12);
+}
+
+.avatar-hair {
+  top: 32px;
+  left: 50%;
+  width: 102px;
+  height: 96px;
+  transform: translateX(-50%);
+  border-radius: 42px 42px 34px 34px;
+  background: linear-gradient(180deg, #16171c, #2f3340);
+  box-shadow: -14px 10px 0 -4px #16171c, 14px 8px 0 -6px #232733;
+}
+
+.avatar-face {
+  top: 58px;
+  left: 50%;
+  width: 84px;
+  height: 94px;
+  transform: translateX(-50%);
+  border-radius: 36px 36px 34px 34px;
+  background: linear-gradient(180deg, #f3caa2, #e1ae80);
+}
+
+.eye {
+  top: 36px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #2e221b;
+}
+
+.left-eye {
+  left: 24px;
+}
+
+.right-eye {
+  right: 24px;
+}
+
+.mouth {
+  left: 50%;
+  bottom: 22px;
+  width: 22px;
+  height: 10px;
+  transform: translateX(-50%);
+  border-bottom: 3px solid #9a4a42;
+  border-radius: 0 0 18px 18px;
+}
+
+.avatar-neck {
+  top: 142px;
+  left: 50%;
+  width: 24px;
+  height: 22px;
+  transform: translateX(-50%);
+  border-radius: 0 0 10px 10px;
+  background: #dfab78;
+}
+
+.avatar-shirt {
+  top: 154px;
+  left: 50%;
+  width: 82px;
+  height: 86px;
+  transform: translateX(-50%);
+  border-radius: 24px 24px 18px 18px;
+  background: linear-gradient(180deg, #f7f2eb, #dbe5e0);
+}
+
+.avatar-shirt::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  transform: translateX(-50%);
+  background: #223547;
+  clip-path: polygon(50% 100%, 0 0, 100% 0);
+}
+
+.avatar-jacket {
+  top: 150px;
+  left: 50%;
+  width: 122px;
+  height: 102px;
+  transform: translateX(-50%);
+  border-radius: 28px 28px 22px 22px;
+  background: linear-gradient(180deg, #31506b, #20374b);
+  clip-path: polygon(10% 0, 90% 0, 100% 100%, 0 100%);
+}
+
+.avatar-jacket::before,
+.avatar-jacket::after {
+  content: "";
+  position: absolute;
+  top: 18px;
+  width: 32px;
+  height: 86px;
+  background: #dfab78;
+  border-radius: 20px;
+}
+
+.avatar-jacket::before {
+  left: -8px;
+  transform: rotate(12deg);
+}
+
+.avatar-jacket::after {
+  right: -8px;
+  transform: rotate(-12deg);
+}
+
+.avatar-book {
+  left: 50%;
+  bottom: 34px;
+  width: 74px;
+  height: 52px;
+  transform: translateX(-50%) rotate(-8deg);
+  border-radius: 10px;
+  background: linear-gradient(160deg, #c98a3e, #8d5120);
+  box-shadow: inset -10px 0 0 rgba(255, 248, 238, 0.2);
+}
+
+.avatar-book::before {
+  content: "";
+  position: absolute;
+  inset: 10px 14px;
+  border-top: 2px solid rgba(255, 248, 238, 0.8);
+  border-bottom: 2px solid rgba(255, 248, 238, 0.45);
+}
+
+.guide-copy p {
+  line-height: 1.7;
+}
+
+.guide-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.guide-tags span {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255, 248, 238, 0.12);
+  border: 1px solid rgba(255, 248, 238, 0.14);
+  font-size: 0.92rem;
+}
+
+.featured-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.featured-strip article {
+  padding: 18px 20px;
+  border-radius: 24px;
+  background: rgba(255, 251, 245, 0.72);
+  border: 1px solid var(--line);
+}
+
+.featured-strip strong {
+  font-family: "Iowan Old Style", "Songti SC", "STSong", serif;
+  font-size: 1.15rem;
+}
+
+.entry-panel {
+  margin: 24px 0;
+  padding: 28px;
+  border-radius: 32px;
+  background: rgba(255, 251, 245, 0.68);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.entry-links {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.entry-link {
+  display: grid;
+  gap: 8px;
+  padding: 18px;
+  border-radius: 22px;
+  text-decoration: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(247, 236, 220, 0.82));
+  border: 1px solid rgba(31, 29, 26, 0.08);
+}
+
+.entry-link strong {
+  font-size: 1.05rem;
+}
+
+.entry-link span {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.section-heading,
+.recommendation-panel,
+.search-panel,
+.detail-main {
+  margin-top: 24px;
+}
+
+.section-heading {
+  max-width: 720px;
+}
+
+.section-heading.compact {
+  max-width: none;
+}
+
+.section-heading p {
+  line-height: 1.75;
+}
+
+.search-panel,
+.recommendation-panel,
+.detail-books {
+  padding: 28px;
+  border-radius: 32px;
+  background: rgba(255, 251, 245, 0.74);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.search-shell {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: end;
+  margin-top: 20px;
+}
+
+.search-box {
+  display: grid;
+  gap: 10px;
+}
+
+.search-box input,
+.match-form select {
+  width: 100%;
+  min-height: 54px;
+  border-radius: 18px;
+  border: 1px solid rgba(31, 29, 26, 0.12);
+  background: var(--paper-strong);
+  padding: 0 16px;
+  font: inherit;
+  color: var(--ink);
+}
+
+.search-meta {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.search-results,
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.result-card,
+.book-card {
+  display: grid;
+  padding: 20px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(247, 236, 220, 0.86));
+  border: 1px solid rgba(31, 29, 26, 0.08);
+  text-decoration: none;
+  box-shadow: 0 18px 36px rgba(69, 45, 20, 0.08);
+  gap: 16px;
+}
+
+.result-card p,
+.book-card p {
+  margin: 0;
+  color: var(--brand);
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.result-card h3,
+.book-card h3 {
+  margin: 12px 0 8px;
+  font-family: "Iowan Old Style", "Songti SC", "STSong", serif;
+  font-size: 1.3rem;
+}
+
+.result-card span,
+.book-card span {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.result-cover,
+.book-cover {
+  position: relative;
+  min-height: 180px;
+  padding: 18px;
+  border-radius: 20px;
+  color: #fffdf7;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  box-shadow: inset 0 -40px 80px rgba(0, 0, 0, 0.16);
+}
+
+.result-cover::before,
+.book-cover::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 16px;
+}
+
+.result-cover strong,
+.book-cover strong {
+  position: relative;
+  font-family: "Iowan Old Style", "Songti SC", "STSong", serif;
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+.result-cover em,
+.book-cover em,
+.cover-mark {
+  position: relative;
+  font-style: normal;
+  opacity: 0.92;
+}
+
+.cover-mark {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: auto;
+}
+
+.result-body,
+.book-content {
+  display: grid;
+  gap: 4px;
+}
+
+.result-author,
+.book-author {
+  font-size: 0.92rem;
+}
+
+.result-text,
+.book-blurb {
+  margin-top: 6px;
+}
+
+.result-link {
+  margin-top: 8px;
+  color: var(--brand) !important;
+  font-weight: 600;
+}
+
+.book-link {
+  margin-top: 12px;
+  color: var(--brand);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.empty-tip {
+  margin: 18px 0 0;
+  color: var(--muted);
+}
+
+.hidden {
+  display: none;
+}
+
+.shelf-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.shelf-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 320px;
+  padding: 22px;
+  border-radius: 28px;
+  border: 1px solid rgba(31, 29, 26, 0.08);
+  box-shadow: var(--shadow);
+}
+
+.shelf-card h3 {
+  margin: 8px 0 0;
+  font-family: "Iowan Old Style", "Songti SC", "STSong", serif;
+  font-size: 1.4rem;
+  line-height: 1.35;
+}
+
+.shelf-description {
+  color: rgba(31, 29, 26, 0.68);
+  line-height: 1.7;
+  min-height: 72px;
+}
+
+.shelf-mini-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.shelf-mini-list span {
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.4);
+  font-size: 0.9rem;
+}
+
+.shelf-card ul {
+  margin: 20px 0 0;
+  padding-left: 18px;
+  line-height: 1.8;
+  flex: 1;
+}
+
+.shelf-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.shelf-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.48);
+  border: 1px solid rgba(31, 29, 26, 0.12);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.primary-link {
+  background: var(--ink);
+  color: #fffaf3;
+}
+
+.accent-1 { background: linear-gradient(180deg, #fff0e0, #f7d3ae); }
+.accent-2 { background: linear-gradient(180deg, #f8e9e2, #ddb6a8); }
+.accent-3 { background: linear-gradient(180deg, #e6eef8, #b9cadc); }
+.accent-4 { background: linear-gradient(180deg, #ede7d8, #d2c29f); }
+.accent-5 { background: linear-gradient(180deg, #edf3dd, #c8d7a1); }
+.accent-6 { background: linear-gradient(180deg, #f0ede7, #d5cab8); }
+.accent-7 { background: linear-gradient(180deg, #f7e8d9, #e6bb8e); }
+.accent-8 { background: linear-gradient(180deg, #f9ecef, #e4c0c7); }
+
+.recommendation-panel {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 24px;
+}
+
+.match-area {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 18px;
+}
+
+.match-form,
+.match-output,
+.detail-card,
+.detail-side {
+  padding: 22px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(248, 238, 224, 0.82));
+  border: 1px solid rgba(31, 29, 26, 0.08);
+}
+
+.match-form {
+  display: grid;
+  gap: 16px;
+}
+
+.match-form label {
+  display: grid;
+  gap: 10px;
+}
+
+.match-form span {
+  color: var(--muted);
+}
+
+.match-output {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.match-output-label {
+  margin: 0;
+  color: var(--brand);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+}
+
+.match-output h3 {
+  margin: 12px 0;
+  font-family: "Iowan Old Style", "Songti SC", "STSong", serif;
+  font-size: 1.7rem;
+}
+
+.guide-speech {
+  position: relative;
+  margin: 4px 0 14px;
+  padding: 16px 18px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(154, 52, 18, 0.08), rgba(201, 138, 62, 0.12));
+  color: #5f3419;
+  line-height: 1.8;
+}
+
+.guide-speech::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  bottom: -10px;
+  width: 18px;
+  height: 18px;
+  background: rgba(201, 138, 62, 0.12);
+  transform: rotate(45deg);
+  border-radius: 4px;
+}
+
+.recommend-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.recommend-book-card {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 22px;
+  text-decoration: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(246, 235, 220, 0.9));
+  border: 1px solid rgba(31, 29, 26, 0.08);
+}
+
+.recommend-book-cover {
+  min-height: 118px;
+  padding: 14px;
+  border-radius: 18px;
+  color: #fffdf7;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.recommend-book-cover strong,
+.recommend-book-cover em {
+  position: relative;
+  font-style: normal;
+}
+
+.recommend-book-copy {
+  display: grid;
+  gap: 4px;
+}
+
+.recommend-book-copy p {
+  margin: 0;
+  color: var(--brand);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.recommend-book-copy h4 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-family: "Iowan Old Style", "Songti SC", "STSong", serif;
+}
+
+.recommend-book-author,
+.recommend-book-text {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.recommend-note {
+  margin-bottom: 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.recommend-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.detail-topbar {
+  margin-bottom: 28px;
+}
+
+.detail-intro {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.book-hero {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 26px;
+  align-items: center;
+}
+
+.large-cover {
+  min-height: 440px;
+}
+
+.book-meta {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  color: var(--muted);
+}
+
+.book-hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.detail-intro h1 {
+  font-size: clamp(2.5rem, 4.5vw, 4.2rem);
+}
+
+.detail-lead {
+  max-width: 56ch;
+  line-height: 1.8;
+}
+
+.detail-side {
+  background:
+    linear-gradient(155deg, rgba(39, 68, 93, 0.92), rgba(31, 29, 26, 0.96)),
+    #223547;
+  color: #fff8ee;
+}
+
+.detail-side strong {
+  display: block;
+  margin-top: 12px;
+  line-height: 1.7;
+  font-size: 1.2rem;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.detail-card p {
+  line-height: 1.8;
+}
+
+.cover-night { background: linear-gradient(160deg, #1d2b44, #415a77); }
+.cover-sky { background: linear-gradient(160deg, #5da0c7, #9fd6e3); }
+.cover-amber { background: linear-gradient(160deg, #b66a2c, #f0b35b); }
+.cover-noir { background: linear-gradient(160deg, #111318, #474e5d); }
+.cover-slate { background: linear-gradient(160deg, #334155, #64748b); }
+.cover-burgundy { background: linear-gradient(160deg, #5e1f29, #a2484d); }
+.cover-cosmos { background: linear-gradient(160deg, #10172f, #2d4f8c); }
+.cover-dune { background: linear-gradient(160deg, #8e5b2f, #d5a25b); }
+.cover-steel { background: linear-gradient(160deg, #4c5d75, #9cadc8); }
+.cover-ink { background: linear-gradient(160deg, #3b3026, #7a6046); }
+.cover-fossil { background: linear-gradient(160deg, #7b6b54, #c8af85); }
+.cover-earth { background: linear-gradient(160deg, #5d533e, #8a8f63); }
+.cover-mountain { background: linear-gradient(160deg, #3a5f59, #88a08f); }
+.cover-olive { background: linear-gradient(160deg, #54643d, #8ea468); }
+.cover-focus { background: linear-gradient(160deg, #23384d, #567c9d); }
+.cover-rule { background: linear-gradient(160deg, #525b66, #b3bcc6); }
+.cover-vintage { background: linear-gradient(160deg, #6e3030, #b97b62); }
+.cover-signal { background: linear-gradient(160deg, #4f4d8f, #8e8bd1); }
+.cover-jungle { background: linear-gradient(160deg, #2f5a3c, #7ea26c); }
+.cover-rust { background: linear-gradient(160deg, #8c4a32, #c67d57); }
+.cover-moon { background: linear-gradient(160deg, #27344a, #7d8ca8); }
+.cover-court { background: linear-gradient(160deg, #9a3412, #f97316); }
+.cover-ocean { background: linear-gradient(160deg, #0f4c81, #4ea3d8); }
+.cover-volley { background: linear-gradient(160deg, #d25d1f, #f3a240); }
+
+@media (max-width: 1080px) {
+  .hero-grid,
+  .recommendation-panel,
+  .detail-intro,
+  .book-hero,
+  .detail-grid,
+  .shelf-grid,
+  .entry-links,
+  .search-results,
+  .book-grid,
+  .match-area,
+  .recommend-list {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .guide-card,
+  .match-area,
+  .recommendation-panel,
+  .detail-intro {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .page-shell {
+    width: min(100% - 18px, 100%);
+  }
+
+  .hero,
+  .detail-hero,
+  .search-panel,
+  .recommendation-panel,
+  .detail-books {
+    padding: 18px;
+    border-radius: 24px;
+  }
+
+  .topbar,
+  .top-links,
+  .hero-actions,
+  .search-meta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-grid,
+  .featured-strip,
+  .hero-stats,
+  .entry-links,
+  .search-shell,
+  .search-results,
+  .shelf-grid,
+  .recommendation-panel,
+  .match-area,
+  .book-hero,
+  .detail-grid,
+  .book-grid,
+  .recommend-list,
+  .detail-intro {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-card {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-portrait {
+    min-height: 220px;
+  }
+
+  .hero-copy h1 {
+    max-width: none;
+    font-size: 2.6rem;
+  }
+}

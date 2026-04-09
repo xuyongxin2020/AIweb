@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>图书详情 - 翘嘴书廊</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-page="book">
+    <div class="page-shell">
+      <header class="detail-hero">
+        <nav class="topbar detail-topbar">
+          <div class="brand">
+            <span class="brand-mark">Q</span>
+            <div>
+              <p>翘嘴书廊</p>
+              <span>单本图书详情</span>
+            </div>
+          </div>
+          <div class="top-links">
+            <a id="book-back-shelf" href="./shelf.html">返回书架</a>
+            <a href="./index.html">返回首页</a>
+          </div>
+        </nav>
+
+        <section class="book-hero">
+          <div class="book-hero-cover">
+            <div class="book-cover large-cover" id="book-cover"></div>
+          </div>
+          <div class="book-hero-copy">
+            <p class="eyebrow">BOOK DETAIL</p>
+            <h1 id="book-title">图书标题</h1>
+            <p class="book-meta">
+              <span id="book-author">作者</span>
+              <span id="book-shelf-name">所属板块</span>
+            </p>
+            <p class="detail-lead" id="book-blurb">图书简介</p>
+            <div class="book-hero-actions">
+              <a class="btn primary" id="book-open-shelf" href="./shelf.html">去看所属书架</a>
+              <a class="btn secondary" href="./index.html#match">让翘嘴重新配书</a>
+            </div>
+          </div>
+        </section>
+      </header>
+
+      <main class="detail-main">
+        <section class="detail-grid">
+          <article class="detail-card">
+            <p class="eyebrow">QIAOZUI COMMENT</p>
+            <h2>翘嘴怎么介绍这本</h2>
+            <p id="book-intro"></p>
+          </article>
+          <article class="detail-card">
+            <p class="eyebrow">READ IT WHEN</p>
+            <h2>适合什么时候读</h2>
+            <p id="book-reading-moment"></p>
+          </article>
+          <article class="detail-card">
+            <p class="eyebrow">NEXT STEP</p>
+            <h2>读完可以接着看</h2>
+            <p id="book-next-step"></p>
+          </article>
+        </section>
+
+        <section class="detail-books">
+          <div class="section-heading compact">
+            <p class="eyebrow">SAME SHELF</p>
+            <h2>同一书架继续逛</h2>
+            <p>如果你喜欢这本，翘嘴建议你顺着这个板块再看两三本，感觉会更连贯。</p>
+          </div>
+          <div class="book-grid" id="related-books"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>翘嘴书廊</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-page="home">
+    <div class="page-shell">
+      <header class="hero">
+        <nav class="topbar">
+          <div class="brand">
+            <span class="brand-mark">Q</span>
+            <div>
+              <p>翘嘴</p>
+              <span>你的图书挑选顾问</span>
+            </div>
+          </div>
+          <div class="top-links">
+            <a href="#search">图书搜索</a>
+            <a href="#shelves">图书板块</a>
+            <a href="#guide">管理员</a>
+            <a href="#match">选书入口</a>
+          </div>
+        </nav>
+
+        <section class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">BOOK CURATION HOUSE</p>
+            <h1>欢迎来到翘嘴书廊</h1>
+            <p class="lead">
+              这里不是冷冰冰的书库，而是一座会帮你“挑中下一本心动之书”的图书网站。
+              从青春文学到历史人文，从悬疑推理到科幻幻想，首页已经为你铺开一整面书架。
+            </p>
+            <div class="hero-actions">
+              <a class="btn primary" href="#match">让翘嘴帮我选书</a>
+              <a class="btn secondary" href="#shelves">先逛图书板块</a>
+            </div>
+            <ul class="hero-stats">
+              <li>
+                <strong>8</strong>
+                <span>首页主题书架</span>
+              </li>
+              <li>
+                <strong>24</strong>
+                <span>带封面图书卡</span>
+              </li>
+              <li>
+                <strong>1v1</strong>
+                <span>管理员选书建议</span>
+              </li>
+            </ul>
+          </div>
+
+          <aside class="guide-card" id="guide">
+            <div class="guide-portrait" aria-hidden="true">
+              <div class="halo"></div>
+              <div class="guide-avatar">
+                <div class="avatar-backdrop"></div>
+                <div class="avatar-hair"></div>
+                <div class="avatar-face">
+                  <span class="eye left-eye"></span>
+                  <span class="eye right-eye"></span>
+                  <span class="mouth"></span>
+                </div>
+                <div class="avatar-neck"></div>
+                <div class="avatar-shirt"></div>
+                <div class="avatar-jacket"></div>
+                <div class="avatar-book"></div>
+              </div>
+            </div>
+            <div class="guide-copy">
+              <p class="guide-label">首页管理员</p>
+              <h2>翘嘴</h2>
+              <p>
+                男生管理员，身高一米八，腿长一米六，负责在首页接待你、理解你的阅读口味，
+                再从不同书架里帮你挑出真正适合你的图书。
+              </p>
+              <div class="guide-tags">
+                <span>懂青春阅读</span>
+                <span>懂热门畅销</span>
+                <span>懂冷门宝藏</span>
+              </div>
+            </div>
+          </aside>
+        </section>
+      </header>
+
+      <main>
+        <section class="featured-strip">
+          <article>
+            <p>今日风格</p>
+            <strong>校园、热血、成长</strong>
+          </article>
+          <article>
+            <p>适合人群</p>
+            <strong>想快速找到对味图书的人</strong>
+          </article>
+          <article>
+            <p>翘嘴提示</p>
+            <strong>先选情绪，再选类型，命中率更高</strong>
+          </article>
+        </section>
+
+        <section class="entry-panel">
+          <div class="section-heading compact">
+            <p class="eyebrow">DIRECT ENTRY</p>
+            <h2>首页直达入口</h2>
+            <p>这里放的是一眼就能点进去的入口，不用再先看完整个首页。</p>
+          </div>
+          <div class="entry-links" id="entry-links"></div>
+        </section>
+
+        <section class="search-panel" id="search">
+          <div class="section-heading compact">
+            <p class="eyebrow">BOOK SEARCH</p>
+            <h2>先搜一本，也能立刻找到板块</h2>
+            <p>输入书名、关键词或板块名称，翘嘴会在首页书架里帮你快速定位。</p>
+          </div>
+
+          <div class="search-shell">
+            <label class="search-box" for="book-search-input">
+              <span>搜索图书</span>
+              <input
+                id="book-search-input"
+                type="search"
+                placeholder="例如：三体 / 推理 / 青春文学"
+                autocomplete="off"
+              />
+            </label>
+            <div class="search-meta">
+              <strong id="search-count">当前共 24 本可浏览图书</strong>
+              <button class="btn ghost" id="search-reset" type="button">清空搜索</button>
+            </div>
+          </div>
+
+          <div class="search-results" id="search-results"></div>
+          <p class="empty-tip hidden" id="search-empty">
+            没找到对应结果，试试输入更宽一点的关键词，比如“成长”“经典”“科幻”。
+          </p>
+        </section>
+
+        <section class="section-heading" id="shelves">
+          <p class="eyebrow">MULTI-SHELF LIBRARY</p>
+          <h2>很多图书板块，一次逛够</h2>
+          <p>
+            每个板块都按阅读氛围整理，你可以直接进入感兴趣的书架，也可以让翘嘴按你的喜好推荐。
+          </p>
+        </section>
+
+        <section class="shelf-grid" id="shelf-grid"></section>
+
+        <section class="recommendation-panel" id="match">
+          <div class="panel-copy">
+            <p class="eyebrow">QIAOZUI MATCH</p>
+            <h2>让翘嘴帮你挑书</h2>
+            <p>
+              告诉他你最近想看的感觉，比如“轻松一点”“想燃起来”“想看有深度的”，
+              他会从首页书架里给你配出一组更适合的阅读清单。
+            </p>
+          </div>
+
+          <div class="match-area">
+            <form class="match-form" id="match-form">
+              <label>
+                <span>你现在最想要的阅读情绪</span>
+                <select name="mood">
+                  <option value="warm">轻松治愈</option>
+                  <option value="intense">刺激上头</option>
+                  <option value="deep">有收获有思考</option>
+                  <option value="hotblooded">热血成长</option>
+                </select>
+              </label>
+
+              <label>
+                <span>你更偏爱的图书类型</span>
+                <select name="genre">
+                  <option value="any">交给翘嘴综合判断</option>
+                  <option value="青春文学">青春文学</option>
+                  <option value="悬疑推理">悬疑推理</option>
+                  <option value="科幻幻想">科幻幻想</option>
+                  <option value="历史人文">历史人文</option>
+                  <option value="成长励志">成长励志</option>
+                  <option value="商业认知">商业认知</option>
+                  <option value="经典名著">经典名著</option>
+                  <option value="漫画轻阅读">漫画轻阅读</option>
+                </select>
+              </label>
+
+              <label>
+                <span>你这次想读的节奏</span>
+                <select name="pace">
+                  <option value="light">容易进入状态</option>
+                  <option value="balanced">有剧情也有内容</option>
+                  <option value="dense">想读得更扎实一点</option>
+                </select>
+              </label>
+
+              <button class="btn primary" type="submit">生成翘嘴推荐单</button>
+            </form>
+
+            <section class="match-output" id="match-output" aria-live="polite">
+              <p class="match-output-label">翘嘴正在待命</p>
+              <h3>选完上面三项，翘嘴就会开始帮你配书。</h3>
+              <p>
+                他会结合你的情绪、类型和阅读节奏，给出一个主推板块和三本起步推荐书。
+              </p>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
